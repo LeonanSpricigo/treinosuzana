@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Treino Fem">
+<title>Plano Feminino — Glúteo & Hipertrofia</title>
+<style>
+:root {
+  --bg: #0d0a0f;
+  --s1: #17101c;
+  --s2: #211629;
+  --s3: #2c1f38;
+  --border: rgba(255,255,255,0.07);
+  --rx: #c084fc;
+  --rx-dim: rgba(192,132,252,0.14);
+  --rs: #f472b6;
+  --rs-dim: rgba(244,114,182,0.14);
+  --vd: #4ade80;
+  --vd-dim: rgba(74,222,128,0.12);
+  --az: #60a5fa;
+  --az-dim: rgba(96,165,250,0.12);
+  --lj: #fb923c;
+  --lj-dim: rgba(251,146,60,0.12);
+  --vm: #f87171;
+  --vm-dim: rgba(248,113,113,0.12);
+  --text: #f0eaf8;
+  --text2: #9d8bb0;
+  --text3: #5a4d6a;
+  --r: 14px;
+  --rsm: 10px;
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;}
+body{background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,'Helvetica Neue',sans-serif;min-height:100vh;padding-bottom:96px;}
+
+/* HEADER */
+.hdr{background:var(--bg);padding:52px 18px 14px;border-bottom:1px solid var(--border);}
+.hdr-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;}
+.hdr-logo{font-size:12px;font-weight:600;color:var(--text2);letter-spacing:.08em;text-transform:uppercase;}
+.hdr-badge{background:var(--rx-dim);color:var(--rx);font-size:12px;font-weight:500;padding:4px 12px;border-radius:20px;border:1px solid rgba(192,132,252,.2);}
+.hdr-title{font-size:26px;font-weight:700;line-height:1.15;}
+.hdr-title span{color:var(--rx);}
+.hdr-sub{font-size:13px;color:var(--text2);margin-top:4px;}
+
+/* WEEK PILLS */
+.wpills{display:flex;gap:7px;padding:14px 18px;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;}
+.wpills::-webkit-scrollbar{display:none;}
+.wp{flex-shrink:0;padding:6px 13px;border-radius:20px;font-size:12px;font-weight:500;border:1px solid var(--border);background:var(--s1);color:var(--text2);cursor:pointer;transition:all .18s;}
+.wp.active{background:var(--rx);color:#1a0a2e;border-color:var(--rx);font-weight:700;}
+.wp.done{border-color:var(--vd);color:var(--vd);}
+
+/* PHASE BANNER */
+.phase{margin:0 18px 14px;padding:10px 14px;border-radius:var(--rsm);border:1px solid;font-size:12px;font-weight:600;letter-spacing:.04em;}
+.p1{background:var(--vd-dim);border-color:rgba(74,222,128,.25);color:var(--vd);}
+.p2{background:var(--rx-dim);border-color:rgba(192,132,252,.25);color:var(--rx);}
+.p3{background:var(--rs-dim);border-color:rgba(244,114,182,.25);color:var(--rs);}
+.p4{background:var(--vm-dim);border-color:rgba(248,113,113,.25);color:var(--vm);}
+
+/* DAY CARD */
+.content{padding:0 18px;}
+.dcard{background:var(--s1);border-radius:var(--r);margin-bottom:10px;border:1px solid var(--border);overflow:hidden;transition:border-color .2s;}
+.dcard.done2{border-color:rgba(74,222,128,.35);}
+.dcard.skip2{opacity:.5;}
+
+.dhdr{display:flex;align-items:center;gap:11px;padding:13px 15px;cursor:pointer;}
+.ddot{width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:17px;flex-shrink:0;font-weight:700;}
+.dot-rx{background:var(--rx-dim);color:var(--rx);}
+.dot-rs{background:var(--rs-dim);color:var(--rs);}
+.dot-vd{background:var(--vd-dim);color:var(--vd);}
+.dot-az{background:var(--az-dim);color:var(--az);}
+.dot-lj{background:var(--lj-dim);color:var(--lj);}
+.dot-cz{background:rgba(255,255,255,.06);color:var(--text2);}
+.dot-ok{background:var(--vd-dim);color:var(--vd);}
+.dot-ko{background:var(--vm-dim);color:var(--vm);}
+
+.dinfo{flex:1;min-width:0;}
+.dname{font-size:11px;font-weight:600;color:var(--text2);text-transform:uppercase;letter-spacing:.07em;}
+.dtitle{font-size:15px;font-weight:600;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.dfoco{font-size:11px;color:var(--text2);margin-top:2px;}
+
+.dbtns{display:flex;gap:5px;}
+.dbtn{width:30px;height:30px;border-radius:50%;border:1px solid var(--border);background:transparent;cursor:pointer;font-size:14px;display:flex;align-items:center;justify-content:center;transition:all .15s;}
+.dbtn:active{transform:scale(.88);}
+.dbtn.ok{background:var(--vd-dim);border-color:var(--vd);}
+.dbtn.ko{background:var(--vm-dim);border-color:var(--vm);}
+
+/* DETAIL */
+.ddetail{padding:0 15px 13px;display:none;}
+.ddetail.open{display:block;}
+.ddiv{height:1px;background:var(--border);margin-bottom:11px;}
+
+/* EXERCISE */
+.exlist{display:flex;flex-direction:column;gap:6px;}
+.exitem{background:var(--s2);border-radius:var(--rsm);padding:10px 12px;display:flex;align-items:center;justify-content:space-between;gap:8px;}
+.exleft{flex:1;min-width:0;}
+.exname{font-size:13px;color:var(--text);font-weight:500;}
+.exobs{font-size:11px;color:var(--text2);margin-top:2px;line-height:1.4;}
+.exsets{font-family:'Courier New',monospace;font-size:12px;color:var(--rx);font-weight:600;flex-shrink:0;text-align:right;}
+
+.tipbox{margin-top:10px;padding:9px 12px;background:rgba(192,132,252,.07);border-radius:var(--rsm);border-left:3px solid var(--rx);font-size:12px;color:var(--text2);line-height:1.5;}
+
+/* PACE / SERIES BADGE */
+.sbadge{display:inline-flex;align-items:center;gap:5px;padding:4px 11px;border-radius:20px;font-size:12px;font-weight:600;margin-bottom:9px;}
+.sb-rx{background:var(--rx-dim);color:var(--rx);border:1px solid rgba(192,132,252,.2);}
+.sb-rs{background:var(--rs-dim);color:var(--rs);border:1px solid rgba(244,114,182,.2);}
+.sb-vd{background:var(--vd-dim);color:var(--vd);border:1px solid rgba(74,222,128,.2);}
+.sb-vm{background:var(--vm-dim);color:var(--vm);border:1px solid rgba(248,113,113,.2);}
+
+/* BOTTOM NAV */
+.bnav{position:fixed;bottom:0;left:0;right:0;background:var(--s1);border-top:1px solid var(--border);display:flex;padding:8px 0 26px;z-index:100;}
+.nitem{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;cursor:pointer;padding:4px 0;}
+.nicon{font-size:20px;}
+.nlabel{font-size:10px;font-weight:500;color:var(--text3);}
+.nitem.active .nlabel{color:var(--rx);}
+.ndot{width:4px;height:4px;border-radius:50%;background:var(--rx);margin-top:1px;}
+
+/* SCREENS */
+.screen{display:none;}
+.screen.active{display:block;}
+
+/* REFERENCE */
+.refcard{background:var(--s1);border-radius:var(--r);padding:15px;margin-bottom:14px;border:1px solid var(--border);}
+.refttl{font-size:11px;font-weight:600;color:var(--text2);text-transform:uppercase;letter-spacing:.07em;margin-bottom:11px;}
+.refrow{display:flex;align-items:center;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--border);}
+.refrow:last-child{border-bottom:none;}
+.reflabel{font-size:13px;color:var(--text2);}
+.refval{font-family:'Courier New',monospace;font-size:13px;font-weight:600;}
+
+/* PROGRESS */
+.pcard{background:var(--s1);border-radius:var(--r);padding:15px;margin-bottom:14px;border:1px solid var(--border);}
+.pttl{font-size:11px;font-weight:600;color:var(--text2);text-transform:uppercase;letter-spacing:.07em;margin-bottom:11px;}
+.pbar-wrap{background:var(--s2);border-radius:6px;height:6px;overflow:hidden;margin-bottom:7px;}
+.pbar-fill{height:6px;border-radius:6px;background:var(--rx);transition:width .5s ease;}
+.pgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:11px;}
+.pstat{background:var(--s2);border-radius:var(--rsm);padding:10px;}
+.pnum{font-size:22px;font-weight:700;}
+.plbl{font-size:11px;color:var(--text2);margin-top:2px;}
+
+.sec-title{font-size:22px;font-weight:700;margin-bottom:3px;}
+.sec-sub{font-size:14px;color:var(--text2);margin-bottom:18px;}
+</style>
+</head>
+<body>
+
+<div class="hdr">
+  <div class="hdr-top">
+    <div class="hdr-logo">🍑 Treino Feminino</div>
+    <div class="hdr-badge" id="today-lbl">—</div>
+  </div>
+  <div class="hdr-title">Glúteo & <span>Hipertrofia</span></div>
+  <div class="hdr-sub">41 anos · 1,65m · 65kg · 12 semanas</div>
+</div>
+
+<!-- HOME -->
+<div class="screen active" id="screen-home">
+  <div class="wpills" id="week-bar"></div>
+  <div class="phase" id="phase-banner"></div>
+  <div class="content" id="days-list"></div>
+</div>
+
+<!-- REFERÊNCIA -->
+<div class="screen" id="screen-ref">
+  <div style="padding:18px 18px 0;">
+    <div class="sec-title">Referência</div>
+    <div class="sec-sub">Séries, fases e dicas</div>
+
+    <div class="refcard">
+      <div class="refttl">Fases do plano</div>
+      <div class="refrow"><span class="reflabel">Fase 1 — Readaptação</span><span class="refval" style="color:var(--vd)">Sem 1–3 · 3×12–15</span></div>
+      <div class="refrow"><span class="reflabel">Fase 2 — Hipertrofia I</span><span class="refval" style="color:var(--rx)">Sem 4–7 · 4×10–12</span></div>
+      <div class="refrow"><span class="reflabel">Fase 3 — Hipertrofia II</span><span class="refval" style="color:var(--rs)">Sem 8–10 · 4×8–10</span></div>
+      <div class="refrow"><span class="reflabel">Fase 4 — Choque</span><span class="refval" style="color:var(--vm)">Sem 11–12 · 5×6–8 + drop</span></div>
+    </div>
+
+    <div class="refcard">
+      <div class="refttl">Distribuição semanal</div>
+      <div class="refrow"><span class="reflabel">Segunda</span><span class="refval" style="color:var(--rx)">Glúteo + Posterior</span></div>
+      <div class="refrow"><span class="reflabel">Terça</span><span class="refval" style="color:var(--az)">Peito + Tríceps + Ombro</span></div>
+      <div class="refrow"><span class="reflabel">Quarta</span><span class="refval" style="color:var(--rx)">Pernas Anterior</span></div>
+      <div class="refrow"><span class="reflabel">Quinta</span><span class="refval" style="color:var(--vd)">Costas + Bíceps + Core</span></div>
+      <div class="refrow"><span class="reflabel">Sexta</span><span class="refval" style="color:var(--rs)">Glúteo + Pernas Completo</span></div>
+      <div class="refrow"><span class="reflabel">Sábado</span><span class="refval" style="color:var(--lj)">Posterior + Adutores + Ab</span></div>
+      <div class="refrow"><span class="reflabel">Domingo</span><span class="refval" style="color:var(--text2)">Descanso</span></div>
+    </div>
+
+    <div class="refcard">
+      <div class="refttl">Drop set (fase 4) — como fazer</div>
+      <div style="font-size:13px;color:var(--text2);line-height:1.7;">
+        Execute as reps normais até completar. <strong style="color:var(--text)">Sem descanso</strong>, reduza a carga em <strong style="color:var(--rs)">20–30%</strong> imediatamente e faça mais reps até a falha muscular. Aplique apenas no <strong style="color:var(--text)">último exercício</strong> de cada grupo.
+      </div>
+    </div>
+
+    <div class="refcard">
+      <div class="refttl">Proteína diária recomendada</div>
+      <div style="display:flex;align-items:baseline;gap:8px;margin-bottom:6px;">
+        <span style="font-size:30px;font-weight:700;color:var(--rx)">105–130g</span>
+        <span style="font-size:13px;color:var(--text2)">por dia</span>
+      </div>
+      <div style="font-size:12px;color:var(--text2);">Base: 1,6–2g por kg de peso corporal (65kg)</div>
+    </div>
+  </div>
+</div>
+
+<!-- PROGRESSO -->
+<div class="screen" id="screen-prog">
+  <div style="padding:18px 18px 0;">
+    <div class="sec-title">Progresso</div>
+    <div class="sec-sub">Acompanhe sua evolução</div>
+
+    <div class="pcard">
+      <div class="pttl">Conclusão geral</div>
+      <div class="pbar-wrap"><div class="pbar-fill" id="prog-bar" style="width:0%"></div></div>
+      <div style="font-size:12px;color:var(--text2);" id="prog-lbl">0 de 72 treinos concluídos</div>
+      <div class="pgrid">
+        <div class="pstat"><div class="pnum" id="stat-done" style="color:var(--vd)">0</div><div class="plbl">Realizados ✅</div></div>
+        <div class="pstat"><div class="pnum" id="stat-skip" style="color:var(--vm)">0</div><div class="plbl">Pulados ❌</div></div>
+      </div>
+    </div>
+
+    <div class="pcard">
+      <div class="pttl">Por semana</div>
+      <div id="week-prog"></div>
+    </div>
+
+    <div class="pcard" style="border-color:rgba(192,132,252,.3);">
+      <div class="pttl">Meta principal</div>
+      <div style="font-size:13px;color:var(--text2);margin-bottom:8px;">Hipertrofia com ênfase glúteo</div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <span style="background:var(--rx-dim);color:var(--rx);font-size:12px;font-weight:600;padding:4px 10px;border-radius:20px;border:1px solid rgba(192,132,252,.2);">🍑 Glúteo</span>
+        <span style="background:var(--rs-dim);color:var(--rs);font-size:12px;font-weight:600;padding:4px 10px;border-radius:20px;border:1px solid rgba(244,114,182,.2);">🦵 Pernas</span>
+        <span style="background:var(--vd-dim);color:var(--vd);font-size:12px;font-weight:600;padding:4px 10px;border-radius:20px;border:1px solid rgba(74,222,128,.2);">💪 Força</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- NAV -->
+<div class="bnav">
+  <div class="nitem active" onclick="showScreen('home')">
+    <div class="nicon">📅</div><div class="nlabel">Treinos</div><div class="ndot"></div>
+  </div>
+  <div class="nitem" onclick="showScreen('ref')">
+    <div class="nicon">📋</div><div class="nlabel">Referência</div>
+  </div>
+  <div class="nitem" onclick="showScreen('prog')">
+    <div class="nicon">📈</div><div class="nlabel">Progresso</div>
+  </div>
+</div>
+
+<script>
+// ── DADOS ─────────────────────────────────────────────────────────────────────
+const FASES = [
+  {label:'Fase 1 — Readaptação',cls:'p1',series:'3 séries · 12–15 reps',sbcls:'sb-vd'},
+  {label:'Fase 2 — Hipertrofia I',cls:'p2',series:'4 séries · 10–12 reps',sbcls:'sb-rx'},
+  {label:'Fase 3 — Hipertrofia II',cls:'p3',series:'4 séries · 8–10 reps',sbcls:'sb-rs'},
+  {label:'Fase 4 — Choque + Drop set',cls:'p4',series:'5 séries · 6–8 reps + drop',sbcls:'sb-vm'},
+];
+function faseIdx(sem){if(sem<=3)return 0;if(sem<=7)return 1;if(sem<=10)return 2;return 3;}
+
+const DIAS = [
+  {
+    dia:'Segunda', grupo:'Glúteo + Posterior de Coxa', foco:'Ênfase máxima glúteo',
+    dotcls:'dot-rx', icone:'🍑',
+    ex:[
+      {n:'Hip thrust com barra',        s:['3','4','4','5'], r:['12–15','10–12','8–10','6–8'], obs:'Pé apoiado no banco — MAIOR ativação de glúteo'},
+      {n:'Elevação pélvica unilateral',  s:['3','4','4','5'], r:['12/lado','10/lado','10/lado','8/lado'], obs:'Ativa glúteo médio — amplitude total'},
+      {n:'Stiff romeno halteres',        s:['3','4','4','4'], r:['12–15','10–12','10','8'], obs:'Joelhos semiflexionados, barra desliza pela perna'},
+      {n:'Flexão de joelho máquina',     s:['3','4','4','4'], r:['15','12','10','8'], obs:'Contração excêntrica lenta — 3 segundos na descida'},
+      {n:'Cadeira abdutora',             s:['3','4','4','5'], r:['20','15','15','12'], obs:'Glúteo médio — execute lento, pausa no aberto'},
+      {n:'Glúteo 4 apoios (cabo)',        s:['3','4','4','4'], r:['15/lado','12/lado','12/lado','10/lado'], obs:'Pausa de 1s no topo em cada rep'},
+    ],
+    tip:'Hip thrust é o exercício com maior ativação de glúteo máximo — progrida a carga toda semana.',
+  },
+  {
+    dia:'Terça', grupo:'Peito + Tríceps + Ombro', foco:'Superiores — volume moderado',
+    dotcls:'dot-az', icone:'💪',
+    ex:[
+      {n:'Supino inclinado halteres',    s:['3','4','4','4'], r:['12–15','10–12','10','8'], obs:'Ângulo 30–45° — parte superior do peito'},
+      {n:'Crucifixo polia baixa',        s:['3','3','4','4'], r:['15','12','12','10'], obs:'Amplitude total, cotovelos levemente flexionados'},
+      {n:'Desenvolvimento halteres',     s:['3','4','4','4'], r:['12–15','10–12','10','8'], obs:'Não trave o cotovelo no topo'},
+      {n:'Elevação lateral halteres',    s:['3','4','4','4'], r:['15','12','12','10'], obs:'Cotovelo semiflexionado — sobe até a altura do ombro'},
+      {n:'Tríceps corda polia alta',      s:['3','4','4','4'], r:['15','12','12','10'], obs:'Cotovelo fixo ao lado do corpo'},
+      {n:'Tríceps testa haltere',         s:['3','3','4','4'], r:['12','10','10','8'], obs:'Controle total na descida — protege o cotovelo'},
+    ],
+    tip:'Superiores com volume menor — foco total em técnica e contração muscular.',
+  },
+  {
+    dia:'Quarta', grupo:'Pernas Anterior — Quadríceps', foco:'Ênfase quadríceps + panturrilha',
+    dotcls:'dot-rx', icone:'🦵',
+    ex:[
+      {n:'Agachamento livre (barra)',    s:['3','4','4','5'], r:['15','12','10','8'], obs:'Descida até 90° — joelho alinhado ao pé'},
+      {n:'Leg press 45° (pés baixos)',   s:['3','4','4','4'], r:['15','12','10','8'], obs:'Pés baixos na plataforma = mais quadríceps'},
+      {n:'Cadeira extensora',            s:['3','4','4','4'], r:['15','12','12','10'], obs:'Contração máxima no topo — pausa 1s'},
+      {n:'Avanço alternado halteres',    s:['3','4','4','4'], r:['12/lado','10/lado','10/lado','8/lado'], obs:'Passada moderada — ativa quadríceps'},
+      {n:'Agachamento sumô',             s:['3','4','4','4'], r:['12','10','10','8'], obs:'Pés afastados, ponta para fora — glúteo + adutores'},
+      {n:'Panturrilha em pé (máquina)',  s:['3','4','4','4'], r:['20','15','15','12'], obs:'Pausa no alto e no baixo — amplitude completa'},
+    ],
+    tip:'Agachamento livre primeiro — é o exercício mais exigente. Execute com carga progressiva.',
+  },
+  {
+    dia:'Quinta', grupo:'Costas + Bíceps + Core', foco:'Costas largas + core funcional',
+    dotcls:'dot-vd', icone:'🏋️',
+    ex:[
+      {n:'Puxada frontal polia alta',    s:['3','4','4','4'], r:['12–15','10–12','10','8'], obs:'Cotovelos puxam para baixo e para trás'},
+      {n:'Remada curvada com barra',      s:['3','4','4','4'], r:['12','10','10','8'], obs:'Costas retas — puxa até o umbigo'},
+      {n:'Remada unilateral haltere',     s:['3','4','4','4'], r:['12/lado','10/lado','10/lado','8/lado'], obs:'Cotovelo sobe acima das costas'},
+      {n:'Rosca direta barra/halteres',   s:['3','4','4','4'], r:['12','10','10','8'], obs:'Sem balanço do tronco'},
+      {n:'Prancha frontal',               s:['3','4','4','4'], r:['40s','50s','55s','60s'], obs:'Quadril neutro — respire normalmente'},
+      {n:'Elevação de pernas (infra)',    s:['3','4','4','4'], r:['15','15','12','12'], obs:'Lombar colada ao chão durante todo o exercício'},
+    ],
+    tip:'Core forte é suporte direto para hip thrust e agachamento — não negligencie.',
+  },
+  {
+    dia:'Sexta', grupo:'Glúteo + Pernas Completo', foco:'Dia mais pesado — volume máximo',
+    dotcls:'dot-rs', icone:'🍑🦵',
+    ex:[
+      {n:'Hip thrust pesado (barra)',    s:['4','4','5','5'], r:['10–12','10','8','6–8'], obs:'CARGA MÁXIMA — deve superar a de segunda-feira'},
+      {n:'Agachamento sumô pesado',      s:['3','4','4','5'], r:['12','10','8','6–8'], obs:'Pés afastados — glúteo + adutores + quadríceps'},
+      {n:'Avanço búlgaro',               s:['3','4','4','4'], r:['10/lado','10/lado','8/lado','8/lado'], obs:'Pé traseiro no banco — demanda equilíbrio e força'},
+      {n:'Stiff unilateral haltere',     s:['3','4','4','4'], r:['12/lado','10/lado','10/lado','8/lado'], obs:'Amplitude máxima — glúteo + isquiotibial'},
+      {n:'Abdutora + Adutora (bi-set)',  s:['3','4','4','4'], r:['15','12','12','10'], obs:'Execute os dois em sequência sem descanso'},
+      {n:'Extensão quadril (cabo baixo)','s':['3','4','4','4'], r:['15/lado','12/lado','12/lado','10/lado'], obs:'Amplitude completa — contração no topo 1s'},
+    ],
+    tip:'Dia mais pesado do ciclo. A carga no hip thrust DEVE ser maior que na segunda. Progrida sempre.',
+  },
+  {
+    dia:'Sábado', grupo:'Posterior + Adutores + Abdomen', foco:'Posterior completo + core',
+    dotcls:'dot-lj', icone:'🦵',
+    ex:[
+      {n:'Mesa flexora (cadeira)',        s:['3','4','4','4'], r:['15','12','12','10'], obs:'Contração máxima no encurtamento — pausa 1s'},
+      {n:'Stiff com barra (clássico)',    s:['3','4','4','4'], r:['12','10','10','8'], obs:'Coluna neutra — não arredonde a lombar'},
+      {n:'Cadeira adutora',               s:['3','4','4','4'], r:['20','15','15','12'], obs:'Execute lento — pausa na contração'},
+      {n:'Agachamento búlgaro haltere',   s:['3','4','4','4'], r:['12/lado','10/lado','10/lado','8/lado'], obs:'Pé traseiro mais alto = mais glúteo'},
+      {n:'Abdominal bicicleta',           s:['3','4','4','4'], r:['20','20','20','20'], obs:'Cotovelo toca joelho oposto — giro de tronco'},
+      {n:'Prancha lateral',               s:['3','4','4','4'], r:['30s/lado','35s/lado','40s/lado','45s/lado'], obs:'Quadril elevado — ativa oblíquos'},
+    ],
+    tip:'Volume mais moderado que sexta. Fecha o ciclo semanal de membros inferiores.',
+  },
+  {
+    dia:'Domingo', grupo:'Descanso', foco:'Recuperação total',
+    dotcls:'dot-cz', icone:'😴', ex:[], tip:'O músculo cresce no descanso. Priorize 7–8h de sono de qualidade.',
+  },
+];
+
+// ── ESTADO ────────────────────────────────────────────────────────────────────
+let st = {};
+try { st = JSON.parse(localStorage.getItem('femStatus')||'{}'); } catch(e){}
+try { st = JSON.parse(sessionStorage.getItem('femStatus')||JSON.stringify(st)); } catch(e){}
+let status = st;
+
+function save(){
+  try{localStorage.setItem('femStatus',JSON.stringify(status));}catch(e){}
+  try{sessionStorage.setItem('femStatus',JSON.stringify(status));}catch(e){}
+}
+
+let curWeek = 0;
+
+function key(w,d){return `${w}-${d}`;}
+
+// ── RENDER ────────────────────────────────────────────────────────────────────
+function todayIdx(){
+  const m={1:0,2:1,3:2,4:3,5:4,6:5,0:6};
+  return m[new Date().getDay()];
+}
+
+function dotLabel(d, k){
+  const s=status[k];
+  if(s==='done') return '✓';
+  if(s==='skip') return '✕';
+  return d.icone;
+}
+function dotCls(d, k){
+  const s=status[k];
+  if(s==='done') return 'dot-ok';
+  if(s==='skip') return 'dot-ko';
+  return d.dotcls;
+}
+
+function renderWeek(w){
+  const fi = faseIdx(w+1);
+  const f = FASES[fi];
+
+  // Phase banner
+  const pb = document.getElementById('phase-banner');
+  pb.className = 'phase '+f.cls;
+  pb.textContent = f.label + ' — ' + f.series;
+
+  // Days
+  const todayI = todayIdx();
+  const el = document.getElementById('days-list');
+  el.innerHTML = DIAS.map((d,i)=>{
+    const k = key(w,i);
+    const s = status[k];
+    const cardCls = s==='done'?'dcard done2':s==='skip'?'dcard skip2':'dcard';
+    const open = i===todayI?' open':'';
+    const isRest = d.grupo==='Descanso';
+
+    const btns = isRest ? '' : `
+      <div class="dbtns" onclick="event.stopPropagation()">
+        <button class="dbtn ${s==='done'?'ok':''}" onclick="setS(${w},${i},'done')">✅</button>
+        <button class="dbtn ${s==='skip'?'ko':''}" onclick="setS(${w},${i},'skip')">❌</button>
+      </div>`;
+
+    const serBadge = isRest ? '' : `<span class="sbadge ${f.sbcls}">${f.series}</span>`;
+
+    const exHtml = d.ex.length ? `<div class="exlist">${d.ex.map(e=>`
+      <div class="exitem">
+        <div class="exleft">
+          <div class="exname">${e.n}</div>
+          <div class="exobs">${e.obs}</div>
+        </div>
+        <div class="exsets">${e.s[fi]}×${e.r[fi]}</div>
+      </div>`).join('')}</div>` : '';
+
+    const tip = d.tip ? `<div class="tipbox">💡 ${d.tip}</div>` : '';
+
+    return `<div class="${cardCls}" id="dc-${w}-${i}">
+      <div class="dhdr" onclick="tog('dd-${w}-${i}')">
+        <div class="ddot ${dotCls(d,k)}">${dotLabel(d,k)}</div>
+        <div class="dinfo">
+          <div class="dname">${d.dia}</div>
+          <div class="dtitle">${d.grupo}</div>
+          <div class="dfoco">${d.foco}</div>
+        </div>
+        ${btns}
+      </div>
+      <div class="ddetail${open}" id="dd-${w}-${i}">
+        <div class="ddiv"></div>
+        ${serBadge}
+        ${exHtml}
+        ${tip}
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function renderBar(){
+  const bar = document.getElementById('week-bar');
+  bar.innerHTML = Array.from({length:12},(_,i)=>{
+    const done = countDone(i);
+    const cls = i===curWeek?'wp active':done>0?'wp done':'wp';
+    return `<div class="${cls}" onclick="selWeek(${i})">Sem ${i+1}</div>`;
+  }).join('');
+}
+
+function countDone(w){
+  let n=0;
+  for(let d=0;d<7;d++) if(status[key(w,d)]==='done') n++;
+  return n;
+}
+
+function selWeek(w){
+  curWeek=w;
+  renderBar();
+  renderWeek(w);
+}
+
+function tog(id){
+  const el=document.getElementById(id);
+  if(el) el.classList.toggle('open');
+}
+
+function setS(w,d,val){
+  const k=key(w,d);
+  status[k]=status[k]===val?null:val;
+  save();
+  renderWeek(w);
+  renderBar();
+  updProg();
+}
+
+function showScreen(name){
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  document.getElementById('screen-'+name).classList.add('active');
+  document.querySelectorAll('.nitem').forEach((n,i)=>{
+    const ns=['home','ref','prog'];
+    n.classList.toggle('active',ns[i]===name);
+    const dot=n.querySelector('.ndot');
+    if(dot) dot.remove();
+    if(ns[i]===name){const dv=document.createElement('div');dv.className='ndot';n.appendChild(dv);}
+  });
+  if(name==='prog') updProg();
+}
+
+function updProg(){
+  const total=72;
+  let done=0,skip=0;
+  for(let w=0;w<12;w++)
+    for(let d=0;d<7;d++){
+      const k=key(w,d);
+      if(status[k]==='done') done++;
+      if(status[k]==='skip') skip++;
+    }
+  const pct=Math.round(done/total*100);
+  document.getElementById('prog-bar').style.width=pct+'%';
+  document.getElementById('prog-lbl').textContent=`${done} de ${total} treinos concluídos (${pct}%)`;
+  document.getElementById('stat-done').textContent=done;
+  document.getElementById('stat-skip').textContent=skip;
+
+  const wl=document.getElementById('week-prog');
+  wl.innerHTML=Array.from({length:12},(_,w)=>{
+    let wd=0;
+    for(let d=0;d<7;d++) if(status[key(w,d)]==='done') wd++;
+    const p=Math.round(wd/6*100);
+    const col=p>=80?'var(--vd)':p>=50?'var(--rx)':'var(--lj)';
+    return `<div style="margin-bottom:10px;">
+      <div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:4px;">
+        <span style="color:var(--text2)">Semana ${w+1}</span>
+        <span style="color:var(--text)">${wd}/6 (${p}%)</span>
+      </div>
+      <div class="pbar-wrap"><div class="pbar-fill" style="width:${p}%;background:${col}"></div></div>
+    </div>`;
+  }).join('');
+}
+
+// ── INIT ──────────────────────────────────────────────────────────────────────
+(function init(){
+  const dias_pt=['Dom','Seg','Ter','Qua','Qui','Sex','Sáb'];
+  try{document.getElementById('today-lbl').textContent=dias_pt[new Date().getDay()];}catch(e){}
+  renderBar();
+  renderWeek(0);
+  updProg();
+})();
+</script>
+</body>
+</html>
